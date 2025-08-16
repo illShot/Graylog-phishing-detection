@@ -1,0 +1,19 @@
+{
+  "title": "Phishing Detection Overview (Placeholder)",
+  "description": "Example dashboard showing counts of flagged messages, top senders, and top domains.",
+  "widgets": [
+    {
+      "type": "stat",
+      "name": "Flagged Messages (last 24h)"
+    },
+    {
+      "type": "table",
+      "name": "Top Suspicious Senders"
+    },
+    {
+      "type": "bar",
+      "name": "Shortened URL occurrences"
+    }
+  ],
+  "_note": "This is an illustrative placeholder, not an actual Graylog export."
+}

@@ -1,0 +1,14 @@
+# Example Filebeat config (educational)
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/mail.log
+      - /var/log/maillog
+    fields:
+      log_source: postfix
+    fields_under_root: true
+
+output.gelf:
+  enabled: true
+  host: "udp://127.0.0.1:12201"   # Graylog GELF UDP input

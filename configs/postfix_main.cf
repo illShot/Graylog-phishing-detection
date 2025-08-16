@@ -1,0 +1,7 @@
+# Example Postfix config (educational – not production)
+myhostname = mail.lab.local
+myorigin = $myhostname
+mydestination = $myhostname, localhost.localdomain, localhost
+inet_interfaces = all
+inet_protocols = ipv4
+# Logging will appear in /var/log/mail.log or /var/log/maillog (depends on distro)

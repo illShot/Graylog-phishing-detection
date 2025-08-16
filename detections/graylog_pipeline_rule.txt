@@ -1,0 +1,12 @@
+// Example Graylog pipeline rule (educational)
+// Flags suspicious shortened URLs and 'account locked' phrases.
+rule "flag_phishing_indicators"
+when
+  has_field("message") && (
+    regex("(?i)bit\.ly|t\.co|tinyurl|goo\.gl").matches(to_string($message.message)) ||
+    regex("(?i)account\s+locked|verify\s+account|unusual\s+activity").matches(to_string($message.message))
+  )
+then
+  set_field("phishing_indicator", true);
+  set_field("indicator_reason", "shortened_url_or_phrase_match");
+end
